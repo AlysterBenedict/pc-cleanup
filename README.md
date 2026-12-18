@@ -1,41 +1,53 @@
 # PC Cleanup (`pc-cleanup`)
 
-An Antigravity agent skill and PowerShell toolkit for auditing and safely cleaning a Windows developer PC while preserving system stability, browser caches, local AI models, active IDEs, and Git repositories.
+A `SKILL.md`-compatible AI coding agent skill and PowerShell toolkit for auditing and safely cleaning a Windows developer PC while preserving system stability, browser caches, local AI models, active IDEs, and Git repositories.
 
-## Install into Your Agent
+Works with any AI coding agent that supports `SKILL.md` skills (such as Claude Code, OpenAI Codex, Cursor, Windsurf, Gemini CLI, Antigravity, OpenCode, and others), or standalone via PowerShell.
+
+## Install into Your Coding Agent
 
 ### Option 1: Prompt Your Agent to Install It
 
-Paste the following prompt into your Antigravity (or compatible AI coding) agent:
+Paste the following prompt into your AI coding agent:
 
 ```text
-Please install the `pc-cleanup` skill from https://github.com/AlysterBenedict/pc-cleanup onto my machine:
+Please install the `pc-cleanup` skill from https://github.com/AlysterBenedict/pc-cleanup onto my system so you can discover and use it as a skill:
 
-1. Clone or download https://github.com/AlysterBenedict/pc-cleanup into my global skills directory at `~/.gemini/config/skills/pc-cleanup` (Windows: `%USERPROFILE%\.gemini\config\skills\pc-cleanup`), or into `.agents/skills/pc-cleanup` if I ask for a workspace-only install.
-2. Verify that `SKILL.md` and the `scripts/` directory (`audit_pc.ps1`, `cleanup_user.ps1`, `cleanup_docker.ps1`, `cleanup_admin.ps1`, `verify_cleanup.ps1`) are present at the target path.
-3. Confirm that all script paths referenced in `SKILL.md` resolve to the installed `scripts/` directory on this machine (`$env:USERPROFILE\.gemini\config\skills\pc-cleanup\scripts\...`).
-4. Do NOT run any cleanup or audit scripts during installation—just confirm once the `pc-cleanup` skill is installed and ready to invoke via `/pc-cleanup` or "Clean up my PC".
+1. Determine your own global skills directory (or this workspace's skills directory if I specify project-only) and clone or download https://github.com/AlysterBenedict/pc-cleanup into a `pc-cleanup` folder there (for example: `~/.agents/skills/pc-cleanup`, `~/.claude/skills/pc-cleanup`, `~/.codex/skills/pc-cleanup`, `~/.cursor/skills/pc-cleanup`, `~/.gemini/config/skills/pc-cleanup`, or a workspace `.agents/skills/pc-cleanup` folder).
+2. Verify that `SKILL.md` and the `scripts/` folder (`audit_pc.ps1`, `cleanup_user.ps1`, `cleanup_docker.ps1`, `cleanup_admin.ps1`, `verify_cleanup.ps1`) are present in the installed directory.
+3. Update any script paths inside your installed copy of `SKILL.md` if needed so they point to the actual `scripts/` path where you installed the skill on this machine.
+4. Do NOT execute any audit or cleanup scripts during installation—simply confirm that the skill is installed and tell me how to invoke it in this agent.
 ```
 
 ### Option 2: Manual Installation
 
-Clone directly into your global Antigravity skills folder (available across all projects):
+Clone this repository into your coding agent's global or project-local skills directory (creating parent directories if needed):
 
 ```powershell
-git clone https://github.com/AlysterBenedict/pc-cleanup.git "$env:USERPROFILE\.gemini\config\skills\pc-cleanup"
-```
+# Generic cross-agent global location
+git clone https://github.com/AlysterBenedict/pc-cleanup.git "$env:USERPROFILE\.agents\skills\pc-cleanup"
 
-Or clone into a specific project's workspace skills folder:
-
-```powershell
+# Or project-local (workspace) location
 git clone https://github.com/AlysterBenedict/pc-cleanup.git ".agents\skills\pc-cleanup"
 ```
 
+Common agent skill directories:
+
+| Agent | Global Skills Path | Workspace Skills Path |
+| :--- | :--- | :--- |
+| Cross-agent standard | `~/.agents/skills/pc-cleanup` | `.agents/skills/pc-cleanup` |
+| Claude Code | `~/.claude/skills/pc-cleanup` | `.claude/skills/pc-cleanup` |
+| OpenAI Codex | `~/.codex/skills/pc-cleanup` | `.agents/skills/pc-cleanup` |
+| Cursor | `~/.cursor/skills/pc-cleanup` | `.cursor/skills/pc-cleanup` |
+| Gemini CLI / Antigravity | `~/.gemini/config/skills/pc-cleanup` | `.agents/skills/pc-cleanup` |
+
+*(If you install into a directory other than `~/.gemini/config/skills/pc-cleanup`, update the script paths in `SKILL.md` or ask your agent to point them at the installed `scripts/` folder.)*
+
 ### Loading & Running the Skill
 
-Once installed, trigger the skill in your agent chat by either:
-- Running `/pc-cleanup`
-- Asking `"Clean up my PC"` or `"Audit my disk space"`
+Once installed, trigger the skill in your agent by either:
+- Using the skill command if supported by your agent: `/pc-cleanup` (or `$pc-cleanup`)
+- Asking in natural language: `"Clean up my PC"` or `"Audit my disk space"`
 
 > **Note:** The skill enforces a mandatory read-only audit first and waits for your explicit approval before deleting anything.
 
