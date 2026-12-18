@@ -1,0 +1,13 @@
+# Logs & audit outputs
+*.log
+pc_audit/
+cleanup_user_log.txt
+1_caches.txt
+2_projects_and_spacehogs.txt
+3_installed_and_folders.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
